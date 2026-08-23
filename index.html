@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoja de Vida Interactiva | Sebastian Basto Olaya</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 3s infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: 0.4, transform: 'scale(1)' },
+                            '50%': { opacity: 0.8, transform: 'scale(1.05)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Glassmorphism Effect */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card-light {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b82f6;
+        }
+
+        /* Print styles for exporting to clean PDF */
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .glass-card,
+            .glass-card-light {
+                background: white !important;
+                border: 1px solid #ddd !important;
+                box-shadow: none !important;
+                backdrop-filter: none !important;
+            }
+
+            .text-white,
+            .text-slate-200,
+            .text-slate-300 {
+                color: #1e293b !important;
+            }
+
+            .bg-slate-900,
+            .bg-slate-950,
+            .bg-slate-800 {
+                background-color: white !important;
+            }
+        }
+    </style>
+</head>
+
+<body
+    class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-blue-500 selection:text-white min-h-screen relative overflow-x-hidden">
+
+    <!-- Background Animated Glow Orbs -->
+    <div
+        class="fixed top-0 left-1/4 w-96 h-96 bg-blue-600/20 rounded-full filter blur-[120px] pointer-events-none animate-pulse-glow">
+    </div>
+    <div class="fixed bottom-10 right-1/4 w-96 h-96 bg-indigo-600/20 rounded-full filter blur-[120px] pointer-events-none animate-pulse-glow"
+        style="animation-delay: 1.5s;"></div>
+
+    <!-- Floating Top Bar -->
+    <header class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-5xl no-print">
+        <nav
+            class="glass-card rounded-full px-6 py-3 flex justify-between items-center shadow-2xl border border-slate-700/50">
+            <div class="flex items-center gap-3">
+                <div class="w-3 h-3 rounded-full bg-emerald-500 animate-ping"></div>
+                <span class="font-bold text-sm tracking-wide text-white">S.BASTO <span
+                        class="text-blue-400">.DEV</span></span>
+            </div>
+
+            <!-- Navigation Links -->
+            <div class="hidden md:flex items-center gap-6 text-xs font-medium text-slate-300">
+                <a href="#inicio" class="hover:text-blue-400 transition-colors">Inicio</a>
+                <a href="#perfil" class="hover:text-blue-400 transition-colors">Perfil</a>
+                <a href="#experiencia" class="hover:text-blue-400 transition-colors">Proyectos</a>
+                <a href="#habilidades" class="hover:text-blue-400 transition-colors">Habilidades</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a href="CVSebastian Basto Olaya.pdf" download="CVSebastian Basto Olaya.pdf"
+                    class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-4 py-2 rounded-full transition-all duration-300 shadow-lg shadow-blue-600/30 flex items-center gap-2 transform active:scale-95">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Descargar CV</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero / Header Section -->
+    <section id="inicio" class="pt-32 pb-16 px-4 max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-10">
+
+        <!-- Centered Avatar Container -->
+        <div class="relative group animate-float flex flex-col items-center">
+            <div
+                class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full blur opacity-75 transition duration-1000">
+            </div>
+
+            <div
+                class="relative w-48 h-48 md:w-56 md:h-56 rounded-full overflow-hidden border-4 border-slate-800 bg-slate-900 flex items-center justify-center shadow-2xl">
+                <!-- Centered portrait image -->
+                <img id="profileImage" src="FotoPerfil.png"
+                    onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80';"
+                    alt="Foto de Perfil - Sebastian Basto" class="w-full h-full object-cover"
+                    style="object-position: center 15%;">
+            </div>
+
+            <!-- Status Badge -->
+            <div
+                class="absolute bottom-1 right-3 bg-slate-900/90 border border-emerald-500/50 px-3 py-1 rounded-full text-[11px] font-semibold text-emerald-400 flex items-center gap-1.5 shadow-lg z-10">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>Disponible</span>
+            </div>
+        </div>
+
+        <!-- Bio Header Text -->
+        <div class="text-center md:text-left flex-1 animate-fade-in-up">
+            <div
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold mb-4">
+                <i class="fa-solid fa-code"></i>
+                <span>Ingeniero de Sistemas & Desarrollador</span>
+            </div>
+
+            <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-tight leading-none mb-3">
+                Sebastian <span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-cyan-400">Basto
+                    Olaya</span>
+            </h1>
+
+            <p class="text-slate-400 text-sm md:text-base max-w-xl leading-relaxed mb-6">
+                Especialista en desarrollo backend con <span class="text-slate-200 font-semibold">Python
+                    (FastAPI)</span>, aplicaciones multiplataforma con <span
+                    class="text-slate-200 font-semibold">Flutter & React</span> y análisis/visualización estratégica de
+                datos.
+            </p>
+
+            <!-- Quick Contact Badges -->
+            <div class="flex flex-wrap justify-center md:justify-start gap-3 text-xs text-slate-300 mb-6">
+                <div class="flex items-center gap-2 glass-card px-3 py-2 rounded-lg border border-slate-700/50">
+                    <i class="fa-solid fa-location-dot text-blue-400"></i>
+                    <span>Florencia, Caquetá, Colombia</span>
+                </div>
+                <div href="mailto:sebastian.basto@ejemplo.com"
+                    class="flex items-center gap-2 glass-card px-3 py-2 rounded-lg border border-slate-700/50 hover:border-blue-500/50 transition-colors">
+                    <i class="fa-solid fa-envelope text-blue-400"></i>
+                    <span>s.basto@udla.edu.co</span>
+            </div>
+            </div>
+
+            <!-- Social Links & Actions -->
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
+                <a href="https://linkedin.com/in/sebastian-basto-olaya-376401428/" target="_blank"
+                    class="bg-slate-800 hover:bg-slate-700 text-white p-2.5 rounded-xl transition-all border border-slate-700 hover:border-blue-500 shadow-md">
+                    <i class="fa-brands fa-linkedin text-lg"></i>
+                </a>
+                <a href="https://github.com" target="_blank"
+                    class="bg-slate-800 hover:bg-slate-700 text-white p-2.5 rounded-xl transition-all border border-slate-700 hover:border-blue-500 shadow-md">
+                    <i class="fa-brands fa-github text-lg"></i>
+                </a>               
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl mx-auto px-4 pb-20 space-y-12">
+
+        <!-- Summary / About Section -->
+        <section id="perfil" class="glass-card rounded-2xl p-6 md:p-8 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-bl-full pointer-events-none"></div>
+
+            <h2 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-user-gear text-blue-400"></i>
+                <span>Perfil Profesional</span>
+            </h2>
+
+            <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+                Estudiante avanzado de <strong class="text-white">Ingeniería de Sistemas</strong>, <strong class="text-white">Analista de Datos</strong> y <strong class="text-white">Desarrollador Software Freelance</strong> enfocado en construir arquitectura backend escalable, soluciones analíticas avanzadas y aplicaciones móviles modernas. Apasionado por transformar datos complejos y problemas técnicos en soluciones tecnológicas limpias, mantenibles e interactivas.
+            </p>
+        </section>
+
+        <!-- Dynamic Tabs Section: Experiencia & Proyectos -->
+        <section id="experiencia" class="space-y-6">
+            <div class="flex items-center justify-between">
+                <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-briefcase text-blue-400"></i>
+                    <span>Trayectoria & Proyectos</span>
+                </h2>
+
+                <!-- Category Filter Buttons -->
+                <div class="flex gap-2 no-print">
+                    <button onclick="filterProjects('all')" id="btn-all"
+                        class="filter-btn active bg-blue-600 text-white text-xs px-3 py-1.5 rounded-lg transition-all font-medium">Todos</button>
+                    <button onclick="filterProjects('backend')" id="btn-backend"
+                        class="filter-btn bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs px-3 py-1.5 rounded-lg transition-all font-medium">Backend
+                        & Data</button>
+                    <button onclick="filterProjects('fullstack')" id="btn-fullstack"
+                        class="filter-btn bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs px-3 py-1.5 rounded-lg transition-all font-medium">Fullstack
+                        / Móvil</button>
+                </div>
+            </div>
+
+            <!-- Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projectsContainer">
+
+                <!-- Card 1 -->
+                <div
+                    class="project-card backend glass-card rounded-2xl p-6 hover:border-blue-500/50 transition-all duration-300 hover:-translate-y-1 group">
+                    <div class="flex justify-between items-start mb-3">
+                        <span
+                            class="text-xs font-semibold px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-400 border border-blue-500/20">Freelance</span>
+                        <span class="text-xs text-slate-400 font-mono">2025 - Presente</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white group-hover:text-blue-400 transition-colors mb-1">
+                        Desarrollador Software Freelance
+                    </h3>
+                    <p class="text-xs text-indigo-400 font-medium mb-3">Soluciones A Medida & Backend</p>
+                    <ul class="text-xs text-slate-300 space-y-2 leading-relaxed">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-blue-400 mt-0.5"></i>
+                            <span>Diseño y despliegue de APIs RESTful con <strong>FastAPI</strong> y
+                                <strong>Python</strong>.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-blue-400 mt-0.5"></i>
+                            <span>Desarrollo móvil multiplataforma con <strong>Flutter</strong> e integración de bases
+                                de datos.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-blue-400 mt-0.5"></i>
+                            <span>Pipelines de automatización, tareas OCR y procesamiento de datos.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 2 -->
+                <div
+                    class="project-card fullstack glass-card rounded-2xl p-6 hover:border-blue-500/50 transition-all duration-300 hover:-translate-y-1 group">
+                    <div class="flex justify-between items-start mb-3">
+                        <span
+                            class="text-xs font-semibold px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-400 border border-purple-500/20">Proyecto
+                            Académico</span>
+                        <span class="text-xs text-slate-400 font-mono">2026</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white group-hover:text-purple-400 transition-colors mb-1">
+                        Sistema Digital de Herbario Modular
+                    </h3>
+                    <p class="text-xs text-purple-300 font-medium mb-3">Arquitectura de Software & Botánica</p>
+                    <ul class="text-xs text-slate-300 space-y-2 leading-relaxed">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-purple-400 mt-0.5"></i>
+                            <span>Arquitectura modular en <strong>React</strong> y <strong>MongoDB</strong>.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-purple-400 mt-0.5"></i>
+                            <span>Modelado de datos para consulta masiva y clasificación taxonómica
+                                interoperable.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 3 -->
+                <div
+                    class="project-card backend glass-card rounded-2xl p-6 hover:border-blue-500/50 transition-all duration-300 hover:-translate-y-1 group">
+                    <div class="flex justify-between items-start mb-3">
+                        <span
+                            class="text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Análisis
+                            Espacial</span>
+                        <span class="text-xs text-slate-400 font-mono">2026</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors mb-1">
+                        Análisis de Redes Espaciales & TCG HUB
+                    </h3>
+                    <p class="text-xs text-emerald-300 font-medium mb-3">QGIS, Python & Modelo METI</p>
+                    <ul class="text-xs text-slate-300 space-y-2 leading-relaxed">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
+                            <span>Procesamiento de datos geográficos usando <strong>QGIS</strong> y scripts en
+                                Python.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
+                            <span>Modelado de negocio técnico evaluado en plataforma emprendedora.</span>
+                        </li>
+                    </ul>
+                </div>
+<!-- Tarjeta 4: Análisis de Datos & BI -->
+<div class="project-card backend-data glass-card p-6 rounded-2xl border border-slate-800/80 hover:border-emerald-500/50 transition-all duration-300">
+    <div class="flex justify-between items-center mb-3">
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Análisis de Datos & BI</span>
+        <span class="text-xs text-slate-400">2026</span>
+    </div>
+    <h3 class="text-lg font-bold text-white mb-1">Dashboards & Inteligencia de Negocios</h3>
+    <p class="text-xs text-blue-400 mb-3">Power BI (PL-300), Python, SQL & DAX</p>
+    <ul class="space-y-2 text-xs text-slate-300">
+        <li class="flex items-start gap-2">
+            <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
+            <span>Diseño de tableros interactivos en <strong>Power BI</strong> con modelado de datos relacionales y métricas en <strong>DAX</strong>.</span>
+        </li>
+        <li class="flex items-start gap-2">
+            <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
+            <span>Análisis exploratorio de datos (EDA) para identificar patrones, tendencias clave y anomalías.</span>
+        </li>
+        <li class="flex items-start gap-2">
+            <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
+            <span>Automatización de reportes recurrentes mediante scripts en <strong>Python</strong> y consultas integradas a bases de datos.</span>
+        </li>
+    </ul>
+</div>
+            </div>
+
+            
+        </section>
+
+        <!-- Skills Section with Animated Progress Bars -->
+        <section id="habilidades" class="glass-card rounded-2xl p-6 md:p-8 space-y-6">
+            <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-layer-group text-blue-400"></i>
+                <span>Habilidades Técnicas & Herramientas</span>
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- Skill Item 1 -->
+                <div>
+                    <div class="flex justify-between text-xs font-semibold mb-1.5">
+                        <span class="text-slate-200">Python & Backend (FastAPI / APIs)</span>
+                        <span class="text-blue-400">90%</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full transition-all duration-1000"
+                            style="width: 90%;"></div>
+                    </div>
+                </div>
+
+                <!-- Skill Item 2 -->
+                <div>
+                    <div class="flex justify-between text-xs font-semibold mb-1.5">
+                        <span class="text-slate-200">Bases de Datos (MongoDB / SQL)</span>
+                        <span class="text-blue-400">85%</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full transition-all duration-1000"
+                            style="width: 85%;"></div>
+                    </div>
+                </div>
+
+                <!-- Skill Item 3 -->
+                <div>
+                    <div class="flex justify-between text-xs font-semibold mb-1.5">
+                        <span class="text-slate-200">Desarrollo Móvil & Frontend (Flutter / React)</span>
+                        <span class="text-blue-400">80%</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full transition-all duration-1000"
+                            style="width: 80%;"></div>
+                    </div>
+                </div>
+
+                <!-- Skill Item 4 -->
+                <div>
+                    <div class="flex justify-between text-xs font-semibold mb-1.5">
+                        <span class="text-slate-200">Análisis de Datos (Power BI PL-300 / QGIS)</span>
+                        <span class="text-blue-400">85%</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-1000"
+                            style="width: 85%;"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Badges Cloud -->
+            <div class="pt-4 border-t border-slate-800 flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-lg bg-slate-800/80 text-slate-300 text-xs border border-slate-700">Git &
+                    GitHub</span>
+                <span class="px-3 py-1 rounded-lg bg-slate-800/80 text-slate-300 text-xs border border-slate-700">Docker
+                    Basics</span>
+                <span class="px-3 py-1 rounded-lg bg-slate-800/80 text-slate-300 text-xs border border-slate-700">REST
+                    APIs</span>
+                <span class="px-3 py-1 rounded-lg bg-slate-800/80 text-slate-300 text-xs border border-slate-700">JSON &
+                    OCR</span>
+                <span
+                    class="px-3 py-1 rounded-lg bg-slate-800/80 text-slate-300 text-xs border border-slate-700">Análisis
+                    Espacial</span>
+            </div>
+        </section>
+
+        <!-- Education & Languages Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <!-- Education Box -->
+            <div class="glass-card rounded-2xl p-6 space-y-4">
+                <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-graduation-cap text-blue-400"></i>
+                    <span>Educación</span>
+                </h2>
+
+                <div class="space-y-3">
+                    <div class="border-l-2 border-blue-500 pl-3">
+                        <h3 class="text-sm font-bold text-white">Ingeniería de Sistemas</h3>
+                        <p class="text-xs text-slate-400">Universidad de la Amazonia • En curso</p>
+                    </div>
+                    <div class="border-l-2 border-indigo-500 pl-3">
+                        <h3 class="text-sm font-bold text-white">Power BI Data Analyst (PL-300)</h3>
+                        <p class="text-xs text-slate-400">Microsoft Learn Training</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Languages & Contact Info Box -->
+            <div class="glass-card rounded-2xl p-6 space-y-4">
+                <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-language text-blue-400"></i>
+                    <span>Idiomas</span>
+                </h2>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800 text-center">
+                        <span class="block text-xs font-bold text-white">Español</span>
+                        <span class="text-[11px] text-emerald-400">Nativo</span>
+                    </div>
+                    <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800 text-center">
+                        <span class="block text-xs font-bold text-white">Inglés</span>
+                        <span class="text-[11px] text-blue-400">Técnico / Intermedio</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Contact Footer Banner -->
+        
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-6 text-center text-xs text-slate-500 no-print border-t border-slate-900">
+        <p>© 2026 Sebastian Basto Olaya. Hoja de Vida Web Desarrollada con HTML, Tailwind & JS.</p>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Projects Filter
+        function filterProjects(category) {
+            const cards = document.querySelectorAll('.project-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white');
+                btn.classList.add('bg-slate-800', 'text-slate-300');
+            });
+
+            const activeBtn = document.getElementById('btn-' + category);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-blue-600', 'text-white');
+                activeBtn.classList.remove('bg-slate-800', 'text-slate-300');
+            }
+
+            cards.forEach(card => {
+                if (category === 'all' || card.classList.contains(category)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
