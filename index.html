@@ -192,7 +192,7 @@
             <div
                 class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold mb-4">
                 <i class="fa-solid fa-code"></i>
-                <span>Ingeniero de Sistemas & Desarrollador</span>
+                <span>Ingeniería de Sistemas & Desarrollador Full-Stack</span>
             </div>
 
             <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-tight leading-none mb-3">
@@ -203,8 +203,9 @@
 
             <p class="text-slate-400 text-sm md:text-base max-w-xl leading-relaxed mb-6">
                 Especialista en desarrollo backend con <span class="text-slate-200 font-semibold">Python
-                    (FastAPI)</span>, aplicaciones multiplataforma con <span
-                    class="text-slate-200 font-semibold">Flutter & React</span> y análisis/visualización estratégica de
+                    (FastAPI)</span>, aplicaciones con <span
+                    class="text-slate-200 font-semibold">React & Flutter</span>, despliegues en <span
+                    class="text-slate-200 font-semibold">Docker</span> y análisis/visualización estratégica de
                 datos.
             </p>
 
@@ -214,11 +215,11 @@
                     <i class="fa-solid fa-location-dot text-blue-400"></i>
                     <span>Florencia, Caquetá, Colombia</span>
                 </div>
-                <div href="mailto:sebastian.basto@ejemplo.com"
+                <a href="mailto:s.basto@udla.edu.co"
                     class="flex items-center gap-2 glass-card px-3 py-2 rounded-lg border border-slate-700/50 hover:border-blue-500/50 transition-colors">
                     <i class="fa-solid fa-envelope text-blue-400"></i>
                     <span>s.basto@udla.edu.co</span>
-            </div>
+                </a>
             </div>
 
             <!-- Social Links & Actions -->
@@ -227,10 +228,10 @@
                     class="bg-slate-800 hover:bg-slate-700 text-white p-2.5 rounded-xl transition-all border border-slate-700 hover:border-blue-500 shadow-md">
                     <i class="fa-brands fa-linkedin text-lg"></i>
                 </a>
-                <a href="https://github.com" target="_blank"
+                <a href="https://github.com/SebastianBasto" target="_blank"
                     class="bg-slate-800 hover:bg-slate-700 text-white p-2.5 rounded-xl transition-all border border-slate-700 hover:border-blue-500 shadow-md">
                     <i class="fa-brands fa-github text-lg"></i>
-                </a>               
+                </a>
             </div>
         </div>
     </section>
@@ -248,13 +249,13 @@
             </h2>
 
             <p class="text-slate-300 text-sm md:text-base leading-relaxed">
-                Estudiante avanzado de <strong class="text-white">Ingeniería de Sistemas</strong>, <strong class="text-white">Analista de Datos</strong> y <strong class="text-white">Desarrollador Software Freelance</strong> enfocado en construir arquitectura backend escalable, soluciones analíticas avanzadas y aplicaciones móviles modernas. Apasionado por transformar datos complejos y problemas técnicos en soluciones tecnológicas limpias, mantenibles e interactivas.
+                Estudiante avanzado de <strong class="text-white">Ingeniería de Sistemas</strong>, <strong class="text-white">Analista de Datos</strong> y <strong class="text-white">Desarrollador Software Freelance</strong> enfocado en construir arquitectura backend escalable, soluciones analíticas avanzadas, sistemas con <strong class="text-white">GraphRAG / WebGIS</strong> y aplicaciones modernas contenedorizadas con <strong class="text-white">Docker</strong>. Apasionado por transformar datos complejos y problemas técnicos en soluciones limpias, mantenibles e interactivas.
             </p>
         </section>
 
         <!-- Dynamic Tabs Section: Experiencia & Proyectos -->
         <section id="experiencia" class="space-y-6">
-            <div class="flex items-center justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-4">
                 <h2 class="text-2xl font-bold text-white flex items-center gap-2">
                     <i class="fa-solid fa-briefcase text-blue-400"></i>
                     <span>Trayectoria & Proyectos</span>
@@ -276,7 +277,63 @@
             <!-- Cards Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projectsContainer">
 
-                <!-- Card 1 -->
+                <!-- Card 1: SentinelOps -->
+                <div
+                    class="project-card backend fullstack glass-card rounded-2xl p-6 hover:border-cyan-500/50 transition-all duration-300 hover:-translate-y-1 group">
+                    <div class="flex justify-between items-start mb-3">
+                        <span
+                            class="text-xs font-semibold px-2.5 py-1 rounded-md bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">DevSecOps & GraphRAG</span>
+                        <span class="text-xs text-slate-400 font-mono">2026</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white group-hover:text-cyan-400 transition-colors mb-1">
+                        SentinelOps — Diagnóstico TI con GraphRAG
+                    </h3>
+                    <p class="text-xs text-cyan-300 font-medium mb-3">FastAPI, React, SPARQL & Llama 3 (Groq)</p>
+                    <ul class="text-xs text-slate-300 space-y-2 leading-relaxed">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-cyan-400 mt-0.5"></i>
+                            <span>Plataforma full-stack basada en ontología <strong>RDF/OWL (Protégé)</strong> y triple store <strong>Apache Jena Fuseki</strong> para diagnóstico semántico.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-cyan-400 mt-0.5"></i>
+                            <span>Integración con <strong>Groq API (Llama 3)</strong> usando solo evidencia del grafo para mitigar alucinaciones y sugerir comandos CLI de remediación.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-cyan-400 mt-0.5"></i>
+                            <span>Despliegue contenedorizado con <strong>Docker Compose</strong>, PostgreSQL y control de roles.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: Proyecto Línea B -->
+                <div
+                    class="project-card backend fullstack glass-card rounded-2xl p-6 hover:border-teal-500/50 transition-all duration-300 hover:-translate-y-1 group">
+                    <div class="flex justify-between items-start mb-3">
+                        <span
+                            class="text-xs font-semibold px-2.5 py-1 rounded-md bg-teal-500/10 text-teal-400 border border-teal-500/20">WebGIS & Docker</span>
+                        <span class="text-xs text-slate-400 font-mono">2026</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white group-hover:text-teal-400 transition-colors mb-1">
+                        Proyecto Línea B — Plataforma WebGIS
+                    </h3>
+                    <p class="text-xs text-teal-300 font-medium mb-3">Python, PostGIS, GeoServer & Nginx</p>
+                    <ul class="text-xs text-slate-300 space-y-2 leading-relaxed">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-teal-400 mt-0.5"></i>
+                            <span>Aplicación web geoespacial para consulta de capas, análisis espacial y publicación de servicios estándar <strong>WMS/WFS</strong> con <strong>GeoServer</strong>.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-teal-400 mt-0.5"></i>
+                            <span>API REST en <strong>Python (Flask)</strong> conectada a <strong>PostgreSQL/PostGIS</strong> con autenticación y gestión de usuarios.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-teal-400 mt-0.5"></i>
+                            <span>Orquestación reproducible en microservicios con <strong>Nginx</strong> como proxy inverso y <strong>Docker Compose</strong>.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 3: Freelance -->
                 <div
                     class="project-card backend glass-card rounded-2xl p-6 hover:border-blue-500/50 transition-all duration-300 hover:-translate-y-1 group">
                     <div class="flex justify-between items-start mb-3">
@@ -306,13 +363,12 @@
                     </ul>
                 </div>
 
-                <!-- Card 2 -->
+                <!-- Card 4: Herbario Modular -->
                 <div
-                    class="project-card fullstack glass-card rounded-2xl p-6 hover:border-blue-500/50 transition-all duration-300 hover:-translate-y-1 group">
+                    class="project-card fullstack glass-card rounded-2xl p-6 hover:border-purple-500/50 transition-all duration-300 hover:-translate-y-1 group">
                     <div class="flex justify-between items-start mb-3">
                         <span
-                            class="text-xs font-semibold px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-400 border border-purple-500/20">Proyecto
-                            Académico</span>
+                            class="text-xs font-semibold px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-400 border border-purple-500/20">Proyecto Académico</span>
                         <span class="text-xs text-slate-400 font-mono">2026</span>
                     </div>
                     <h3 class="text-lg font-bold text-white group-hover:text-purple-400 transition-colors mb-1">
@@ -332,9 +388,9 @@
                     </ul>
                 </div>
 
-                <!-- Card 3 -->
+                <!-- Card 5: Análisis Espacial -->
                 <div
-                    class="project-card backend glass-card rounded-2xl p-6 hover:border-blue-500/50 transition-all duration-300 hover:-translate-y-1 group">
+                    class="project-card backend glass-card rounded-2xl p-6 hover:border-emerald-500/50 transition-all duration-300 hover:-translate-y-1 group">
                     <div class="flex justify-between items-start mb-3">
                         <span
                             class="text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Análisis
@@ -357,32 +413,39 @@
                         </li>
                     </ul>
                 </div>
-<!-- Tarjeta 4: Análisis de Datos & BI -->
-<div class="project-card backend-data glass-card p-6 rounded-2xl border border-slate-800/80 hover:border-emerald-500/50 transition-all duration-300">
-    <div class="flex justify-between items-center mb-3">
-        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Análisis de Datos & BI</span>
-        <span class="text-xs text-slate-400">2026</span>
-    </div>
-    <h3 class="text-lg font-bold text-white mb-1">Dashboards & Inteligencia de Negocios</h3>
-    <p class="text-xs text-blue-400 mb-3">Power BI (PL-300), Python, SQL & DAX</p>
-    <ul class="space-y-2 text-xs text-slate-300">
-        <li class="flex items-start gap-2">
-            <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
-            <span>Diseño de tableros interactivos en <strong>Power BI</strong> con modelado de datos relacionales y métricas en <strong>DAX</strong>.</span>
-        </li>
-        <li class="flex items-start gap-2">
-            <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
-            <span>Análisis exploratorio de datos (EDA) para identificar patrones, tendencias clave y anomalías.</span>
-        </li>
-        <li class="flex items-start gap-2">
-            <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
-            <span>Automatización de reportes recurrentes mediante scripts en <strong>Python</strong> y consultas integradas a bases de datos.</span>
-        </li>
-    </ul>
-</div>
-            </div>
 
-            
+                <!-- Card 6: Análisis de Datos & BI -->
+                <div
+                    class="project-card backend glass-card p-6 rounded-2xl border border-slate-800/80 hover:border-emerald-500/50 transition-all duration-300 hover:-translate-y-1 group">
+                    <div class="flex justify-between items-center mb-3">
+                        <span
+                            class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Análisis
+                            de Datos & BI</span>
+                        <span class="text-xs text-slate-400 font-mono">2026</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors mb-1">
+                        Dashboards & Inteligencia de Negocios</h3>
+                    <p class="text-xs text-blue-400 mb-3">Power BI (PL-300), Python, SQL & DAX</p>
+                    <ul class="space-y-2 text-xs text-slate-300">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
+                            <span>Diseño de tableros interactivos en <strong>Power BI</strong> con modelado de datos
+                                relacionales y métricas en <strong>DAX</strong>.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
+                            <span>Análisis exploratorio de datos (EDA) para identificar patrones, tendencias clave y
+                                anomalías.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
+                            <span>Automatización de reportes recurrentes mediante scripts en <strong>Python</strong> y
+                                consultas integradas a bases de datos.</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
         </section>
 
         <!-- Skills Section with Animated Progress Bars -->
@@ -397,7 +460,7 @@
                 <!-- Skill Item 1 -->
                 <div>
                     <div class="flex justify-between text-xs font-semibold mb-1.5">
-                        <span class="text-slate-200">Python & Backend (FastAPI / APIs)</span>
+                        <span class="text-slate-200">Python & Backend (FastAPI / Flask / APIs)</span>
                         <span class="text-blue-400">90%</span>
                     </div>
                     <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
@@ -409,7 +472,7 @@
                 <!-- Skill Item 2 -->
                 <div>
                     <div class="flex justify-between text-xs font-semibold mb-1.5">
-                        <span class="text-slate-200">Bases de Datos (MongoDB / SQL)</span>
+                        <span class="text-slate-200">Bases de Datos (PostgreSQL / PostGIS / MongoDB)</span>
                         <span class="text-blue-400">85%</span>
                     </div>
                     <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
@@ -421,7 +484,7 @@
                 <!-- Skill Item 3 -->
                 <div>
                     <div class="flex justify-between text-xs font-semibold mb-1.5">
-                        <span class="text-slate-200">Desarrollo Móvil & Frontend (Flutter / React)</span>
+                        <span class="text-slate-200">Desarrollo Frontend & Móvil (React / Flutter)</span>
                         <span class="text-blue-400">80%</span>
                     </div>
                     <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
@@ -431,108 +494,10 @@
                 </div>
 
                 <!-- Skill Item 4 -->
-<div>
-    <div class="flex justify-between text-xs font-semibold mb-1.5">
-        <span class="text-slate-200">Análisis de Datos & SIG (Power BI, QGIS, GeoPandas)</span>
-        <span class="text-blue-400">85%</span>
-    </div>
-    <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-        <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-1000"
-            style="width: 85%;"></div>
-    </div>
-</div>
-
-            <!-- Badges Cloud -->
-            <!-- Badges Cloud -->
-<div class="pt-4 border-t border-slate-800 flex flex-wrap gap-2">
-    <span class="px-3 py-1 rounded-lg bg-slate-800/80 text-slate-300 text-xs border border-slate-700">Git & GitHub</span>
-    <span class="px-3 py-1 rounded-lg bg-slate-800/80 text-slate-300 text-xs border border-slate-700">QGIS / SIG</span>
-    <span class="px-3 py-1 rounded-lg bg-slate-800/80 text-slate-300 text-xs border border-slate-700">REST APIs</span>
-    <span class="px-3 py-1 rounded-lg bg-slate-800/80 text-slate-300 text-xs border border-slate-700">JSON & OCR</span>
-    <span class="px-3 py-1 rounded-lg bg-slate-800/80 text-slate-300 text-xs border border-slate-700">Análisis Espacial & Redes</span>
-</div>
-        </section>
-
-        <!-- Education & Languages Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-            <!-- Education Box -->
-            <div class="glass-card rounded-2xl p-6 space-y-4">
-                <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                    <i class="fa-solid fa-graduation-cap text-blue-400"></i>
-                    <span>Educación</span>
-                </h2>
-
-                <div class="space-y-3">
-                    <div class="border-l-2 border-blue-500 pl-3">
-                        <h3 class="text-sm font-bold text-white">Ingeniería de Sistemas</h3>
-                        <p class="text-xs text-slate-400">Universidad de la Amazonia • En curso</p>
+                <div>
+                    <div class="flex justify-between text-xs font-semibold mb-1.5">
+                        <span class="text-slate-200">Análisis de Datos & SIG (Power BI, QGIS, GeoServer)</span>
+                        <span class="text-blue-400">85%</span>
                     </div>
-                    <div class="border-l-2 border-indigo-500 pl-3">
-                        <h3 class="text-sm font-bold text-white">Power BI Data Analyst (PL-300)</h3>
-                        <p class="text-xs text-slate-400">Microsoft Learn Training</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Languages & Contact Info Box -->
-            <div class="glass-card rounded-2xl p-6 space-y-4">
-                <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                    <i class="fa-solid fa-language text-blue-400"></i>
-                    <span>Idiomas</span>
-                </h2>
-
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800 text-center">
-                        <span class="block text-xs font-bold text-white">Español</span>
-                        <span class="text-[11px] text-emerald-400">Nativo</span>
-                    </div>
-                    <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800 text-center">
-                        <span class="block text-xs font-bold text-white">Inglés</span>
-                        <span class="text-[11px] text-blue-400">Técnico / Intermedio</span>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- Contact Footer Banner -->
-        
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="py-6 text-center text-xs text-slate-500 no-print border-t border-slate-900">
-        <p>© 2026 Sebastian Basto Olaya. Hoja de Vida Web Desarrollada con HTML, Tailwind & JS.</p>
-    </footer>
-
-    <!-- Interactive Scripts -->
-    <script>
-        // Projects Filter
-        function filterProjects(category) {
-            const cards = document.querySelectorAll('.project-card');
-            const buttons = document.querySelectorAll('.filter-btn');
-
-            buttons.forEach(btn => {
-                btn.classList.remove('bg-blue-600', 'text-white');
-                btn.classList.add('bg-slate-800', 'text-slate-300');
-            });
-
-            const activeBtn = document.getElementById('btn-' + category);
-            if (activeBtn) {
-                activeBtn.classList.add('bg-blue-600', 'text-white');
-                activeBtn.classList.remove('bg-slate-800', 'text-slate-300');
-            }
-
-            cards.forEach(card => {
-                if (category === 'all' || card.classList.contains(category)) {
-                    card.style.display = 'block';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        }
-    </script>
-</body>
-
-</html>
+                    <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r
